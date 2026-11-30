@@ -7,4 +7,4 @@ export const EMOJI = {
 };
 
 // The quick reactions shown first (same set as the phone app)
-export const QUICK_REACTIONS = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
+export const QUICK_REACTIONS = ['👍', '🩷', '😂', '😮', '😢', '🙏'];
