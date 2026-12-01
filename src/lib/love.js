@@ -12,7 +12,7 @@ export const PHOTO_STYLE_POLAROID = 'polaroid';
 
 // Same as the phone app (chatHelpers.js LOVE_SIGNALS). motion: up / down (falls) / hug (bursts out)
 export const LOVE_SIGNALS = {
-  thinking: { id: 'thinking', lead: '💭', named: (n) => `Thinking of you, ${n}`, emoji: '💭❤️', title: 'Thinking of you', text: '💭 Thinking of you', menu: 'Thinking of you', back: 'Send one back 💕', from: (n) => `${n} is thinking of you`, particles: ['🩷', '🩷', '🩷', '🩷', '🩷', '🩷', '🩷'], motion: 'up' },
+  thinking: { id: 'thinking', lead: '💭', named: (n) => `Thinking of you, ${n}`, emoji: '💭❤️', title: 'Thinking of you', text: '💭 Thinking of you', menu: 'Thinking of you', back: 'Send one back 💕', from: (n) => `${n} is thinking of you`, particles: ['❤️', '❤️', '❤️', '❤️', '❤️', '❤️', '❤️'], motion: 'up' },
   hug: { id: 'hug', lead: '🤗', named: (n) => `A big hug for you, ${n}`, emoji: '🤗', title: 'A big hug for you', text: '🤗 A big hug for you', menu: 'Send a hug', back: 'Hug back 🤗', from: (n) => `${n} sent you a hug`, particles: ['💛', '🧡', '💕', '🤗', '💖'], motion: 'hug' },
   kiss: { id: 'kiss', lead: '😘', named: (n) => `Sending you a kiss, ${n}`, emoji: '😘', title: 'Sending you a kiss', text: '😘 Sending you a kiss', menu: 'Send a kiss', back: 'Kiss back 😘', from: (n) => `${n} sent you a kiss`, particles: ['💋', '😘', '💋', '❤️', '💕'], motion: 'up' },
   morning: { id: 'morning', lead: '☀️', named: (n) => `Good morning, ${n}`, emoji: '☀️', title: 'Good morning', text: '☀️ Good morning', menu: 'Good morning', back: 'Good morning ☀️', from: (n) => `Good morning from ${n}`, particles: ['🌼', '🌸', '✨', '💛', '☀️', '🌷'], motion: 'up' },
@@ -50,7 +50,7 @@ export const loveSignalTitle = (signal, meta) => {
 export const LOVE_REACTIONS = ['❤️', '😘', '🥰', '😍', '💕', '💖', '💗', '💞', '🩷', '❤️‍🔥', '💋', '😻'];
 export const isLoveReaction = (emoji) => LOVE_REACTIONS.includes(emoji);
 export const reactionParticles = (emoji) =>
-  emoji === '😘' || emoji === '💋' ? ['💋', '😘', '💋', '🩷'] : ['🩷', '🩷', '🩷', '🩷', '🩷'];
+  emoji === '😘' || emoji === '💋' ? ['💋', '😘', '💋', '❤️'] : ['❤️', '❤️', '❤️', '❤️', '❤️'];
 
 // The phone app's chat themes (vibes). Colours are in index.css (.chat-pane[data-vibe=…]).
 export const VIBES = {
