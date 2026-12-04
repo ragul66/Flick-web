@@ -3570,9 +3570,10 @@ a {
   display: flex;
   justify-content: space-between;
   gap: 6px;
+  flex-wrap: wrap;
 }
 .signal {
-  flex: 1;
+  flex: 1 0 52px;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -4078,4 +4079,71 @@ a {
   opacity: 1;
   cursor: default;
   color: inherit;
+}
+
+/* Stickers (sent from the phone app): no bubble, the sticker is the message */
+.bubble.sticker-bubble,
+.mine .bubble.sticker-bubble {
+  background: transparent;
+  box-shadow: none;
+  padding: 2px 2px 22px;
+}
+.bubble.sticker-bubble .bubble-meta {
+  background: var(--bubble-them);
+  border-radius: 10px;
+  padding: 1px 7px;
+}
+.mine .bubble.sticker-bubble .bubble-meta {
+  background: var(--bubble-me);
+}
+.sticker-img {
+  display: block;
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+}
+.sticker-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 140px;
+  padding: 4px 0;
+}
+.sticker-emoji {
+  font-size: 66px;
+  line-height: 1.2;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.22));
+}
+.sticker-pill {
+  margin-top: -8px;
+  max-width: 140px;
+  padding: 3px 10px;
+  border: 3px solid #fff;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 900;
+  text-align: center;
+  line-height: 1.2;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+.sticker-missing {
+  display: block;
+  padding: 8px 12px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* "I'm angry": the card shakes as it arrives */
+.love-card.shake {
+  animation: love-card 3.2s ease forwards, love-shake 0.6s ease 0.3s 2;
+}
+@keyframes love-shake {
+  0%, 100% { translate: 0 0; }
+  20% { translate: -10px 0; }
+  40% { translate: 9px 0; }
+  60% { translate: -7px 0; }
+  80% { translate: 5px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .love-card.shake { animation: love-card 3.2s ease forwards; }
 }

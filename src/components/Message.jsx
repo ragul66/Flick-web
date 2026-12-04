@@ -210,6 +210,35 @@ function ReactionPicker({ mine, onPick, onClose, align }) {
   );
 }
 
+const HEX = /^#[0-9a-f]{3,8}$/i;
+const hex = (v, fallback) => (typeof v === 'string' && HEX.test(v) ? v : fallback);
+
+/** A sticker message: the picture, or the emoji with its caption pill (colours from the message). */
+function Sticker({ meta, mine }) {
+  const url = mediaUrl(meta.media_url);
+  if (meta.media_url) {
+    return url ? <img className="sticker-img" src={url} alt="Sticker" loading="lazy" /> : <span className="sticker-missing">Sticker</span>;
+  }
+  return (
+    <span className="sticker-art" role="img" aria-label={meta.caption ? `Sticker: ${meta.caption}` : 'Sticker'}>
+      <span className="sticker-emoji">{String(meta.emoji || '✨').slice(0, 16)}</span>
+      {!!meta.caption && (
+        <span
+          className="sticker-pill"
+          style={{
+            background: hex(meta.color, '#E11D48'),
+            color: hex(meta.ink, '#FFFFFF'),
+            borderColor: meta.tape ? '#111827' : '#FFFFFF',
+            transform: `rotate(${mine ? -6 : 6}deg)`,
+          }}
+        >
+          {String(meta.caption).slice(0, 60)}
+        </span>
+      )}
+    </span>
+  );
+}
+
 /** Chips under the bubble: each emoji once with a count; mine highlighted (click to remove). */
 function ReactionChips({ reactions, myId, nameOf, onReact }) {
   const groups = [];
@@ -292,12 +321,14 @@ function Message({ msg, isGroup, myId, firstOfRun, onReply, onEdit, onDelete, on
   const isLove = !!love || !!letter;
   const loveTitle = love ? loveSignalTitle(love, meta) : '';
   const image = meta?.type === 'image' ? mediaUrl(meta.media_url || meta.uri) : null;
+  // A sticker from the phone app: a picture, or a big emoji with its caption on a tilted pill
+  const sticker = meta?.type === 'sticker' ? meta : null;
   const isVoice = meta?.type === 'audio';
   // A shared file (from the phone app): opens / downloads from the server
   const doc = meta?.type === 'document' ? mediaUrl(meta.media_url || meta.uri) : null;
   const docName = meta?.file_name || String(msg.text || '').replace(/^📄\s*/, '') || 'Document';
   const caption = image ? meta.caption || (msg.text && !/^📷 Photo$/.test(msg.text) ? msg.text : '') : '';
-  const showText = !image && !isVoice && !doc && !isLove;
+  const showText = !image && !isVoice && !doc && !isLove && !sticker;
   const polaroid = !!image && meta?.style === PHOTO_STYLE_POLAROID;
   const showSender = isGroup && !msg.mine && firstOfRun;
   const nameColor = memberColor(msg.senderId);
@@ -325,7 +356,7 @@ function Message({ msg, isGroup, myId, firstOfRun, onReply, onEdit, onDelete, on
           {reacting && <ReactionPicker mine={myReaction} onPick={react} onClose={() => setReacting(false)} align={msg.mine ? 'right' : 'left'} />}
         </span>
       )}
-      <div className={`bubble${image ? ' has-image' : ''}${isLove ? ' love' : ''}${polaroid ? ' polaroid-bubble' : ''}`}>
+      <div className={`bubble${image ? ' has-image' : ''}${isLove ? ' love' : ''}${polaroid ? ' polaroid-bubble' : ''}${sticker ? ' sticker-bubble' : ''}`}>
         {showSender && (
           <div className="bubble-sender" style={{ color: nameColor }}>
             {msg.senderName || 'Member'}
@@ -357,12 +388,13 @@ function Message({ msg, isGroup, myId, firstOfRun, onReply, onEdit, onDelete, on
           </button>
         )}
         {letter && <LetterCard letter={letter} mine={msg.mine} fallback={msg.text} />}
+        {sticker && <Sticker meta={sticker} mine={msg.mine} />}
         {love && (
           <div className="love-msg" aria-label={msg.mine ? `You sent: ${loveTitle}` : loveTitle}>
             <span className="love-msg-emoji">{love.emoji}</span>
             <span className="love-msg-title">{loveTitle}</span>
             {!msg.mine && onSendLove && (
-              <button type="button" className="love-back" onClick={() => onSendLove(love.id)}>
+              <button type="button" className="love-back" onClick={() => onSendLove(love.backId || love.id)}>
                 {love.back}
               </button>
             )}

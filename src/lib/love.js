@@ -17,8 +17,11 @@ export const LOVE_SIGNALS = {
   kiss: { id: 'kiss', lead: '😘', named: (n) => `Sending you a kiss, ${n}`, emoji: '😘', title: 'Sending you a kiss', text: '😘 Sending you a kiss', menu: 'Send a kiss', back: 'Kiss back 😘', from: (n) => `${n} sent you a kiss`, particles: ['💋', '😘', '💋', '❤️', '💕'], motion: 'up' },
   morning: { id: 'morning', lead: '☀️', named: (n) => `Good morning, ${n}`, emoji: '☀️', title: 'Good morning', text: '☀️ Good morning', menu: 'Good morning', back: 'Good morning ☀️', from: (n) => `Good morning from ${n}`, particles: ['🌼', '🌸', '✨', '💛', '☀️', '🌷'], motion: 'up' },
   night: { id: 'night', lead: '🌙', named: (n) => `Good night ${n}, sweet dreams`, emoji: '🌙', title: 'Good night, sweet dreams', text: '🌙 Good night, sweet dreams', menu: 'Good night', back: 'Good night 🌙', from: (n) => `Good night from ${n}`, particles: ['⭐', '✨', '🌟', '💫', '⭐', '🌙'], motion: 'down' },
+  // backId: the "back" button answers with another signal (angry → sorry); shake: the card shakes
+  angry: { id: 'angry', lead: '😠', named: (n) => `I'm angry with you, ${n}…`, emoji: '😠', title: 'I’m angry…', text: '😠 I’m angry…', menu: 'I’m angry', back: 'Say sorry 🥺', backId: 'sorry', from: (n) => `${n} is angry with you`, particles: ['😠', '💢', '😤', '💢', '😠', '🔥'], motion: 'up', shake: true },
+  sorry: { id: 'sorry', lead: '🥺', named: (n) => `Sorry ${n}, forgive me?`, emoji: '🥺', title: 'Sorry, forgive me?', text: '🥺 Sorry, forgive me?', menu: 'Say sorry', back: 'Forgiven, hug 🤗', backId: 'hug', from: (n) => `${n} says sorry`, particles: ['🥺', '💗', '🌸', '🙏', '💕'], motion: 'up' },
 };
-export const LOVE_SIGNAL_ORDER = ['thinking', 'hug', 'kiss', 'morning', 'night'];
+export const LOVE_SIGNAL_ORDER = ['thinking', 'hug', 'kiss', 'morning', 'night', 'angry', 'sorry'];
 export const THINKING_OF_YOU_TEXT = LOVE_SIGNALS.thinking.text;
 
 export const loveSignalOf = (meta) => {

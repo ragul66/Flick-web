@@ -29,8 +29,8 @@ import { socket } from '../lib/socket';
 import { confirmDialog, loadHistory, openChat, sendLoveSignal, toast, useStore } from '../lib/store';
 import { Avatar, Modal, Spinner } from '../components/ui';
 
-const SIGNAL_EMOJI = { thinking: '💭', hug: '🤗', kiss: '😘', morning: '☀️', night: '🌙' };
-const SIGNAL_LABEL = { thinking: 'Thinking', hug: 'Hug', kiss: 'Kiss', morning: 'Morning', night: 'Night' };
+const SIGNAL_EMOJI = { thinking: '💭', hug: '🤗', kiss: '😘', morning: '☀️', night: '🌙', angry: '😠', sorry: '🥺' };
+const SIGNAL_LABEL = { thinking: 'Thinking', hug: 'Hug', kiss: 'Kiss', morning: 'Morning', night: 'Night', angry: 'Angry', sorry: 'Sorry' };
 const SEALS = ['#E11D48', '#7C3AED', '#B45309', '#0F766E', '#BE185D'];
 const OPENED_KEY = 'flick.letters.opened';
 let tzShared = false;

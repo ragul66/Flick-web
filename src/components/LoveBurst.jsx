@@ -69,7 +69,7 @@ export default function LoveBurst() {
         </span>
       ))}
       {burst.kind === 'received' && (
-        <div className={`love-card${motion === 'down' ? ' night' : ''}${motion === 'hug' ? ' hug' : ''}`} role="status">
+        <div className={`love-card${motion === 'down' ? ' night' : ''}${motion === 'hug' ? ' hug' : ''}${def.shake ? ' shake' : ''}`} role="status">
           <span className="love-card-emoji">{def.emoji}</span>
           <span>{burst.name ? def.from(burst.name) : def.title}</span>
         </div>
