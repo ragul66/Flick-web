@@ -1,9 +1,9 @@
 /**
  * Us: the home of Flick for lovers on the web, same as the phone app's Us tab.
  * Not paired: "Find your person" (my code to share, or their code to join).
- * Paired: days together, my person's presence / mood / local time, love signals, the anniversary
- * countdown, today's question and "open when" letters. Signals, answers and letters are normal
- * chat messages, so the phone app shows them too.
+ * Paired: days together, my person's presence / mood / local time, the anniversary countdown,
+ * today's question and "open when" letters. Answers and letters are normal chat messages, so the
+ * phone app shows them too.
  */
 import { useEffect, useMemo, useState } from 'react';
 import {
@@ -12,7 +12,6 @@ import {
   formatDay,
   isoDay,
   joinCouple,
-  loveNameFor,
   nextAnniversary,
   partnerChatId,
   partnerChatIn,
@@ -23,14 +22,12 @@ import {
   updateCouple,
   useCouple,
 } from '../lib/couple';
-import { LOVE_SIGNALS, LOVE_SIGNAL_ORDER, loveBurst } from '../lib/love';
+import { loveBurst } from '../lib/love';
 import { DAILY_ANSWER, MOODS, OPEN_WHEN, OPEN_WHEN_TITLES, answerOf, dailyAnswerText, moodText, openWhenText, questionOfDay } from '../lib/loveContent';
 import { socket } from '../lib/socket';
-import { confirmDialog, loadHistory, openChat, sendLoveSignal, toast, useStore } from '../lib/store';
+import { confirmDialog, loadHistory, openChat, toast, useStore } from '../lib/store';
 import { Avatar, Modal, Spinner } from '../components/ui';
 
-const SIGNAL_EMOJI = { thinking: '💭', hug: '🤗', kiss: '😘', morning: '☀️', night: '🌙', angry: '😠', sorry: '🥺' };
-const SIGNAL_LABEL = { thinking: 'Thinking', hug: 'Hug', kiss: 'Kiss', morning: 'Morning', night: 'Night', angry: 'Angry', sorry: 'Sorry' };
 const SEALS = ['#E11D48', '#7C3AED', '#B45309', '#0F766E', '#BE185D'];
 const OPENED_KEY = 'flick.letters.opened';
 let tzShared = false;
@@ -175,7 +172,7 @@ function PairedHome({ couple }) {
   const [sheet, setSheet] = useState(null); // mood | details | write | { letter }
   const [opened, setOpened] = useState(readOpened);
 
-  // Not chatted yet: put my person in the chat list so signals and answers have a chat
+  // Not chatted yet: put my person in the chat list so answers and letters have a chat
   useEffect(() => {
     if (!chatId) partnerChatId(couple);
   }, [chatId, couple]);
@@ -215,7 +212,6 @@ function PairedHome({ couple }) {
   const days = daysTogether(couple.anniversary, now);
   const next = nextAnniversary(couple.anniversary, now);
   const theirTime = partnerTime(couple.partner_tz, now);
-  const name = loveNameFor(couple);
 
   const openLetter = (m) => {
     setSheet({ letter: m });
@@ -278,16 +274,6 @@ function PairedHome({ couple }) {
           </button>
         </div>
       </section>
-
-      <h3 className="us-section">Send some love</h3>
-      <div className="signal-row">
-        {LOVE_SIGNAL_ORDER.map((id) => (
-          <button key={id} type="button" className="signal" onClick={() => chatId && sendLoveSignal(chatId, id, name)} aria-label={LOVE_SIGNALS[id].menu}>
-            <span className="signal-circle">{SIGNAL_EMOJI[id]}</span>
-            <span className="signal-label">{SIGNAL_LABEL[id]}</span>
-          </button>
-        ))}
-      </div>
 
       {next && (
         <section className="us-card blush">
