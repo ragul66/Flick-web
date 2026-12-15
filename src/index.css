@@ -3866,18 +3866,132 @@ a {
 }
 
 /* my person, pinned in the chat list */
-.partner-pin {
+/* ---------------- notes: a short line inside its person's chat, for 24 hours ---------------- */
+.note-bubble {
+  display: block;
+  width: fit-content;
+  max-width: calc(100% - 88px);
+  margin: -6px 14px 12px 74px; /* under the name and the last message */
+  padding: 6px 12px;
+  border-radius: 4px 15px 15px 15px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.note-bubble:hover {
+  border-color: var(--brand);
+}
+.note-bubble small {
+  opacity: 0.85;
+  white-space: nowrap; /* the heart stays with its words */
+}
+.note-bubble.love {
+  background: var(--brand-soft);
+  border-color: transparent;
+  color: var(--brand-strong);
+}
+/* The row and its note look like one: same background, the line under both */
+.chat-row-wrap.has-note .chat-row-body {
+  border-bottom: 0;
+}
+.chat-row-wrap.has-note::after {
+  content: '';
+  display: block;
+  height: 1px;
+  margin: 0 14px 0 74px;
+  background: var(--divider);
+}
+.chat-row-wrap.has-note:hover {
+  background: var(--hover);
+}
+.chat-row-wrap.has-note.active {
+  background: var(--active);
+}
+.chat-row-wrap.has-note .chat-row-menu-btn {
+  top: 34px;
+  bottom: auto;
+}
+.me-block {
+  position: relative;
+  flex: 1;
+  min-width: 0;
   display: flex;
-  align-items: center;
-  gap: 14px;
-  width: calc(100% - 20px);
+}
+.me-block .me-name {
+  padding-bottom: 18px;
+}
+.my-note {
+  position: absolute;
+  left: 50px;
+  bottom: 4px;
+  max-width: calc(100% - 54px);
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--brand-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.my-note:hover {
+  text-decoration: underline;
+}
+.note-input {
+  margin-top: 12px;
+}
+.note-counter {
+  display: block;
+  margin-top: 4px;
+  text-align: right;
+  color: var(--muted);
+}
+.note-audience {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.us-note {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--brand-soft);
+  text-align: left;
+}
+.us-note small {
+  color: var(--brand-strong);
+  font-weight: 700;
+}
+.us-note span {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.partner-pin {
   margin: 8px 10px 6px;
-  padding: 12px;
   border-radius: 20px;
   background: var(--surface);
   border: 1.5px solid color-mix(in srgb, var(--brand) 28%, transparent);
   box-shadow: 0 8px 20px color-mix(in srgb, var(--brand) 12%, transparent);
+}
+.pin-open {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 20px;
   text-align: left;
+}
+.partner-pin .note-bubble {
+  margin: -2px 12px 12px 88px;
+  max-width: calc(100% - 100px);
 }
 .partner-pin:hover,
 .partner-pin.active {

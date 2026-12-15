@@ -11,11 +11,13 @@ import {
   retryMessage,
   sendLoveSignal,
   setArchived,
+  setState,
   toast,
   useStore,
 } from '../lib/store';
 import { LOVE_SIGNALS, LOVE_SIGNAL_ORDER, chatTheme } from '../lib/love';
 import { loveNameFor, useCouple } from '../lib/couple';
+import { isNoteQuote } from '../lib/notes';
 import { LogoTile } from './Logo';
 import { useUi } from '../lib/notify';
 import Composer from './Composer';
@@ -47,6 +49,7 @@ export default function ChatPane({ chat, infoOpen, onToggleInfo, onBack, onClose
   const group = useStore((s) => s.groupInfo[chat.id]);
   const inCall = useStore((s) => !!s.call);
   const [replyTo, setReplyTo] = useState(null);
+  const noteReply = useStore((s) => s.noteReply); // opened from someone's note: the reply quotes it
   const [editing, setEditing] = useState(null);
   const [lightbox, setLightbox] = useState(null);
   const [highlight, setHighlight] = useState(null);
@@ -143,6 +146,7 @@ export default function ChatPane({ chat, infoOpen, onToggleInfo, onBack, onClose
   // Scrolls to a quoted message (loading older pages if needed) and flashes it
   const jumpTo = useCallback(
     async (ref) => {
+      if (isNoteQuote(ref)) return;
       const msg = await locateQuoted(chat.id, ref);
       if (!msg) {
         toast('That message isn’t available anymore');
@@ -387,9 +391,12 @@ export default function ChatPane({ chat, infoOpen, onToggleInfo, onBack, onClose
 
       <Composer
         chat={chat}
-        replyTo={replyTo}
+        replyTo={replyTo || noteReply}
         editing={editing}
-        onClearReply={() => setReplyTo(null)}
+        onClearReply={() => {
+          setReplyTo(null);
+          setState({ noteReply: null });
+        }}
         onClearEdit={() => setEditing(null)}
         disabled={left ? 'You can’t send messages to this group because you’re no longer a member.' : null}
       />

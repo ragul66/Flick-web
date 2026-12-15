@@ -12,14 +12,14 @@ export const PHOTO_STYLE_POLAROID = 'polaroid';
 
 // Same as the phone app (chatHelpers.js LOVE_SIGNALS). motion: up / down (falls) / hug (bursts out)
 export const LOVE_SIGNALS = {
-  thinking: { id: 'thinking', lead: '💭', named: (n) => `Thinking of you, ${n}`, emoji: '💭❤️', title: 'Thinking of you', text: '💭 Thinking of you', menu: 'Thinking of you', back: 'Send one back 💕', from: (n) => `${n} is thinking of you`, particles: ['❤️', '❤️', '❤️', '❤️', '❤️', '❤️', '❤️'], motion: 'up' },
-  hug: { id: 'hug', lead: '🤗', named: (n) => `A big hug for you, ${n}`, emoji: '🤗', title: 'A big hug for you', text: '🤗 A big hug for you', menu: 'Send a hug', back: 'Hug back 🤗', from: (n) => `${n} sent you a hug`, particles: ['💛', '🧡', '💕', '🤗', '💖'], motion: 'hug' },
-  kiss: { id: 'kiss', lead: '😘', named: (n) => `Sending you a kiss, ${n}`, emoji: '😘', title: 'Sending you a kiss', text: '😘 Sending you a kiss', menu: 'Send a kiss', back: 'Kiss back 😘', from: (n) => `${n} sent you a kiss`, particles: ['💋', '😘', '💋', '❤️', '💕'], motion: 'up' },
-  morning: { id: 'morning', lead: '☀️', named: (n) => `Good morning, ${n}`, emoji: '☀️', title: 'Good morning', text: '☀️ Good morning', menu: 'Good morning', back: 'Good morning ☀️', from: (n) => `Good morning from ${n}`, particles: ['🌼', '🌸', '✨', '💛', '☀️', '🌷'], motion: 'up' },
-  night: { id: 'night', lead: '🌙', named: (n) => `Good night ${n}, sweet dreams`, emoji: '🌙', title: 'Good night, sweet dreams', text: '🌙 Good night, sweet dreams', menu: 'Good night', back: 'Good night 🌙', from: (n) => `Good night from ${n}`, particles: ['⭐', '✨', '🌟', '💫', '⭐', '🌙'], motion: 'down' },
+  thinking: { id: 'thinking', lead: '💭', named: (n) => `You’re always on my mind, ${n}`, emoji: '💭❤️', title: 'You’re always on my mind', text: '💭 You’re always on my mind', menu: 'Thinking of you', back: 'Thinking of you too ❤️', from: (n) => `${n} is thinking of you`, particles: ['❤️', '❤️', '❤️', '❤️', '❤️', '❤️', '❤️'], motion: 'up' },
+  hug: { id: 'hug', lead: '🤗', named: (n) => `Wish I could hold you right now, ${n}`, emoji: '🤗', title: 'Wish I could hold you right now', text: '🤗 Wish I could hold you right now', menu: 'A warm hug', back: 'Hug you back 🤗', from: (n) => `${n} is holding you close`, particles: ['❤️', '🤗', '❤️', '❤️', '❤️'], motion: 'hug' },
+  kiss: { id: 'kiss', lead: '😘', named: (n) => `A little kiss for you, ${n}`, emoji: '😘', title: 'A little kiss for you', text: '😘 A little kiss for you', menu: 'A little kiss', back: 'Kiss you back 😘', from: (n) => `A little kiss from ${n}`, particles: ['💋', '😘', '❤️', '💋', '❤️'], motion: 'up' },
+  morning: { id: 'morning', lead: '☀️', named: (n) => `Good morning ${n}, have a lovely day`, emoji: '☀️', title: 'Good morning, my love', text: '☀️ Good morning, my love', menu: 'Good morning', back: 'Good morning ☀️', from: (n) => `Good morning from ${n}`, particles: ['🌼', '🌸', '✨', '❤️', '☀️', '🌷'], motion: 'up' },
+  night: { id: 'night', lead: '🌙', named: (n) => `Sleep well ${n}, sweet dreams`, emoji: '🌙', title: 'Sleep well, my love', text: '🌙 Sleep well, my love', menu: 'Good night', back: 'Good night 🌙', from: (n) => `Good night from ${n}`, particles: ['⭐', '✨', '🌟', '💫', '⭐', '🌙'], motion: 'down' },
   // backId: the "back" button answers with another signal (angry → sorry); shake: the card shakes
-  angry: { id: 'angry', lead: '😠', named: (n) => `I'm angry with you, ${n}…`, emoji: '😠', title: 'I’m angry…', text: '😠 I’m angry…', menu: 'I’m angry', back: 'Say sorry 🥺', backId: 'sorry', from: (n) => `${n} is angry with you`, particles: ['😠', '💢', '😤', '💢', '😠', '🔥'], motion: 'up', shake: true },
-  sorry: { id: 'sorry', lead: '🥺', named: (n) => `Sorry ${n}, forgive me?`, emoji: '🥺', title: 'Sorry, forgive me?', text: '🥺 Sorry, forgive me?', menu: 'Say sorry', back: 'Forgiven, hug 🤗', backId: 'hug', from: (n) => `${n} says sorry`, particles: ['🥺', '💗', '🌸', '🙏', '💕'], motion: 'up' },
+  angry: { id: 'angry', lead: '😤', named: (n) => `I’m a little upset with you, ${n}`, emoji: '😤', title: 'I’m a little upset with you', text: '😤 I’m a little upset with you', menu: 'I’m upset', back: 'Say sorry 🥺', backId: 'sorry', from: (n) => `${n} is a little upset with you`, particles: ['😤', '💢', '😠', '💢', '😤', '🔥'], motion: 'up', shake: true },
+  sorry: { id: 'sorry', lead: '🥺', named: (n) => `I’m sorry ${n}, forgive me?`, emoji: '🥺', title: 'I’m sorry, my love', text: '🥺 I’m sorry, my love', menu: 'I’m sorry', back: 'All forgiven 🤗', backId: 'hug', from: (n) => `${n} is sorry`, particles: ['🥺', '❤️', '🌸', '❤️', '🙏'], motion: 'up' },
 };
 export const LOVE_SIGNAL_ORDER = ['thinking', 'hug', 'kiss', 'morning', 'night', 'angry', 'sorry'];
 export const THINKING_OF_YOU_TEXT = LOVE_SIGNALS.thinking.text;
@@ -49,11 +49,11 @@ export const loveSignalTitle = (signal, meta) => {
   return signal && clean ? signal.named(clean) : signal?.title || '';
 };
 
-// Reactions that make hearts float for the person whose message got them (💋 for kisses)
+// Reactions that make hearts float for the person whose message got them. Always the same red
+// heart, whichever love emoji it was: one kind of heart looks cleaner than a mix.
 export const LOVE_REACTIONS = ['❤️', '😘', '🥰', '😍', '💕', '💖', '💗', '💞', '🩷', '❤️‍🔥', '💋', '😻'];
 export const isLoveReaction = (emoji) => LOVE_REACTIONS.includes(emoji);
-export const reactionParticles = (emoji) =>
-  emoji === '😘' || emoji === '💋' ? ['💋', '😘', '💋', '❤️'] : ['❤️', '❤️', '❤️', '❤️', '❤️'];
+export const reactionParticles = () => ['❤️'];
 
 // The phone app's chat themes (vibes). Colours are in index.css (.chat-pane[data-vibe=…]).
 export const VIBES = {

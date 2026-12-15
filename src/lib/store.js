@@ -25,6 +25,7 @@ const initial = {
   typing: {}, // chatId -> [{ id, name, avatar_color, avatar_url }]
   groupInfo: {}, // groupId -> details from /api/groups/{id}
   activeId: null,
+  noteReply: null, // the note quoted in the open chat's message bar (notes.js replyToNote)
   call: null, // see calls.js
   dialog: null,
   toasts: [],
@@ -312,10 +313,10 @@ const isActiveVisible = () => typeof document !== 'undefined' && document.visibi
 
 export function openChat(chatId) {
   if (!chatId) {
-    setState({ activeId: null });
+    setState({ activeId: null, noteReply: null });
     return;
   }
-  setState({ activeId: chatId });
+  setState({ activeId: chatId, noteReply: null });
   const box = state.messages[chatId];
   if (!box || (!box.loaded && !box.loading)) loadHistory(chatId);
   else refreshLatest(chatId);

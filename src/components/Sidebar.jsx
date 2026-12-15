@@ -1,9 +1,11 @@
 import { Fragment, memo, useMemo, useRef, useState } from 'react';
 import { listTime, sameUser, toMs, typingLabel } from '../lib/format';
 import { partnerChatId, partnerName, useCouple } from '../lib/couple';
+import { noteFrom, useNotes } from '../lib/notes';
 import { useUi } from '../lib/notify';
 import { openChat, setArchived, useStore } from '../lib/store';
 import Icon from './Icon';
+import { MyNote, NoteBubble } from './Notes';
 import { Avatar, IconButton, Menu } from './ui';
 
 const FILTERS = [
@@ -12,13 +14,13 @@ const FILTERS = [
   ['groups', 'Groups'],
 ];
 
-const ChatRow = memo(function ChatRow({ chat, active, typers }) {
+const ChatRow = memo(function ChatRow({ chat, active, typers, note }) {
   const typing = typers?.length ? (chat.is_group ? typingLabel(typers) : 'typing…') : '';
   const [menuOpen, setMenuOpen] = useState(false);
   const menuBtn = useRef(null);
   return (
     <div
-      className={`chat-row-wrap${menuOpen ? ' menu-open' : ''}`}
+      className={`chat-row-wrap${menuOpen ? ' menu-open' : ''}${note ? ' has-note' : ''}${active ? ' active' : ''}`}
       onContextMenu={(e) => {
         // Right-click opens the chat's menu (Archive / Unarchive)
         e.preventDefault();
@@ -68,6 +70,7 @@ const ChatRow = memo(function ChatRow({ chat, active, typers }) {
       >
         <Icon name="chevronDown" size={18} />
       </button>
+      {note && <NoteBubble note={note} name={chat.name} />}
       {menuOpen && (
         <Menu
           anchor={menuBtn}
@@ -82,33 +85,36 @@ const ChatRow = memo(function ChatRow({ chat, active, typers }) {
 });
 
 /** My person, pinned above every other chat (Flick for lovers). */
-function PartnerPin({ couple, chat, active, typers }) {
+function PartnerPin({ couple, chat, active, typers, note }) {
   const ui = useUi();
   const partner = couple.partner || {};
   const typing = typers?.length > 0;
   const unread = chat?.unread || 0;
   return (
-    <button type="button" className={`partner-pin${active ? ' active' : ''}`} onClick={() => openChat(chat?.id || partnerChatId(couple))} aria-label={`Open chat with ${partnerName(couple)}${unread ? `, ${unread} unread` : ''}`}>
-      <span className="pin-avatar">
-        <Avatar id={partner.id} name={partner.name} color={partner.avatar_color} url={partner.avatar_url} size={56} />
-        <span className="pin-heart" aria-hidden>
-          ♥
+    <div className={`partner-pin${active ? ' active' : ''}`}>
+      <button type="button" className="pin-open" onClick={() => openChat(chat?.id || partnerChatId(couple))} aria-label={`Open chat with ${partnerName(couple)}${unread ? `, ${unread} unread` : ''}`}>
+        <span className="pin-avatar">
+          <Avatar id={partner.id} name={partner.name} color={partner.avatar_color} url={partner.avatar_url} size={56} />
+          <span className="pin-heart" aria-hidden>
+            ♥
+          </span>
         </span>
-      </span>
-      <span className="pin-body">
-        <span className="pin-top">
-          <b>{partnerName(couple)}</b>
-          {chat?.time && <small>{listTime(chat.time)}</small>}
+        <span className="pin-body">
+          <span className="pin-top">
+            <b>{partnerName(couple)}</b>
+            {chat?.time && <small>{listTime(chat.time)}</small>}
+          </span>
+          <span className={`pin-last${typing ? ' typing' : ''}`}>
+            {typing ? (ui.letterTicks ? '✉️ writing you a letter…' : 'typing…') : chat?.last_message || 'Say something sweet 💕'}
+          </span>
+          <span className="pin-top">
+            <small>{chat?.online ? 'Your person · online' : 'Your person · pinned'}</small>
+            {unread > 0 && <span className="unread-badge">{unread > 99 ? '99+' : unread}</span>}
+          </span>
         </span>
-        <span className={`pin-last${typing ? ' typing' : ''}`}>
-          {typing ? (ui.letterTicks ? '✉️ writing you a letter…' : 'typing…') : chat?.last_message || 'Say something sweet 💕'}
-        </span>
-        <span className="pin-top">
-          <small>{chat?.online ? 'Your person · online' : 'Your person · pinned'}</small>
-          {unread > 0 && <span className="unread-badge">{unread > 99 ? '99+' : unread}</span>}
-        </span>
-      </span>
-    </button>
+      </button>
+      {note && <NoteBubble note={note} name={partnerName(couple)} love />}
+    </div>
   );
 }
 
@@ -126,6 +132,7 @@ export default function Sidebar({ onPanel, onLogout }) {
   const [showArchived, setShowArchived] = useState(false);
   const menuBtn = useRef(null);
   const couple = useCouple();
+  const { notes } = useNotes();
   const partner = couple?.status === 'paired' ? couple.partner : null;
   const isPartner = (c) => !!partner && !c.is_group && (sameUser(c.id, partner.id) || sameUser(c.phone, partner.phone_number));
   const partnerRow = partner ? Object.values(chats).find(isPartner) || null : null;
@@ -167,10 +174,13 @@ export default function Sidebar({ onPanel, onLogout }) {
   return (
     <aside className="sidebar">
       <header className="sidebar-header">
-        <button type="button" className="me-btn" onClick={() => onPanel('profile')} title={me?.username || 'Profile'} aria-label="Your profile">
-          <Avatar id={me?.id} name={me?.username} color={me?.avatar_color} url={me?.avatar_url} size={40} />
-          <span className="me-name">{me?.username || 'Flick user'}</span>
-        </button>
+        <div className="me-block">
+          <button type="button" className="me-btn" onClick={() => onPanel('profile')} title={me?.username || 'Profile'} aria-label="Your profile">
+            <Avatar id={me?.id} name={me?.username} color={me?.avatar_color} url={me?.avatar_url} size={40} />
+            <span className="me-name">{me?.username || 'Flick user'}</span>
+          </button>
+          <MyNote couple={couple} />
+        </div>
         <div className="sidebar-actions">
           <IconButton icon="newChat" label="New chat" onClick={() => onPanel('newChat')} />
           <div className="menu-wrap">
@@ -225,7 +235,7 @@ export default function Sidebar({ onPanel, onLogout }) {
       </div>
 
       <div className="chat-list">
-        {ready && showPin && <PartnerPin couple={couple} chat={partnerRow} active={!!partnerRow && partnerRow.id === activeId} typers={partnerRow ? typing[partnerRow.id] : null} />}
+        {ready && showPin && <PartnerPin couple={couple} chat={partnerRow} active={!!partnerRow && partnerRow.id === activeId} typers={partnerRow ? typing[partnerRow.id] : null} note={noteFrom(notes, { id: partner.id })} />}
         {!ready ? (
           <div aria-label="Loading chats">
             {[0, 1, 2, 3, 4, 5].map((i) => (
@@ -258,7 +268,7 @@ export default function Sidebar({ onPanel, onLogout }) {
             {list.map((c, i) => (
               <Fragment key={c.id}>
                 {i === 0 && archivedRow}
-                <ChatRow chat={c} active={c.id === activeId} typers={typing[c.id]} />
+                <ChatRow chat={c} active={c.id === activeId} typers={typing[c.id]} note={c.is_group ? undefined : noteFrom(notes, c)} />
               </Fragment>
             ))}
             {list.length === 0 && archivedRow}

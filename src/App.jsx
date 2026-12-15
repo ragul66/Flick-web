@@ -20,6 +20,7 @@ import StatusPanel from './panels/Status';
 import UsPanel from './panels/Us';
 import MomentsPanel from './panels/Moments';
 import { startCouple, stopCouple } from './lib/couple';
+import { startNotes, stopNotes } from './lib/notes';
 
 loadSession();
 const subscribeSession = (fn) => onSessionChange(fn);
@@ -137,11 +138,16 @@ export default function App() {
     if (!token || !user?.id) return undefined;
     const offCalls = socket.on(handleCallFrame);
     let alive = true;
-    startApp(user).then(() => alive && startCouple());
+    startApp(user).then(() => {
+      if (!alive) return;
+      startCouple();
+      startNotes();
+    });
     return () => {
       alive = false;
       offCalls();
       stopCouple();
+      stopNotes();
       stopApp();
     };
   }, [token]);

@@ -24,6 +24,7 @@ import {
 } from '../lib/couple';
 import { loveBurst } from '../lib/love';
 import { DAILY_ANSWER, MOODS, OPEN_WHEN, OPEN_WHEN_TITLES, answerOf, dailyAnswerText, moodText, openWhenText, questionOfDay } from '../lib/loveContent';
+import { replyToNote, useNotes } from '../lib/notes';
 import { socket } from '../lib/socket';
 import { confirmDialog, loadHistory, openChat, toast, useStore } from '../lib/store';
 import { Avatar, Modal, Spinner } from '../components/ui';
@@ -212,6 +213,7 @@ function PairedHome({ couple }) {
   const days = daysTogether(couple.anniversary, now);
   const next = nextAnniversary(couple.anniversary, now);
   const theirTime = partnerTime(couple.partner_tz, now);
+  const theirNote = useNotes().notes.find((n) => n.user_id === partner.id);
 
   const openLetter = (m) => {
     setSheet({ letter: m });
@@ -265,6 +267,12 @@ function PairedHome({ couple }) {
             </span>
           )}
         </div>
+        {theirNote && (
+          <button type="button" className="us-note" onClick={() => replyToNote(theirNote)} aria-label={`${first}’s note: ${theirNote.text}. Reply`}>
+            <small>{first}’s note</small>
+            <span>{theirNote.text}</span>
+          </button>
+        )}
         <div className="us-actions">
           <button type="button" className="mood-chip" onClick={() => setSheet('mood')}>
             {moodText(couple.my_mood) ? `Your mood: ${moodText(couple.my_mood)}` : 'Share your mood'}

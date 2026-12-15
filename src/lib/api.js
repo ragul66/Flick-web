@@ -131,6 +131,9 @@ export const deleteGroupChat = (id) => request(groupPath(id, '/chat'), { method:
 export const getStatusFeed = () => request('/api/statuses/feed');
 export const postStatus = (payload) => request('/api/statuses', { method: 'POST', body: payload });
 export const viewStatus = (id) => request(`/api/statuses/${enc(id)}/view`, { method: 'POST' });
+export const getNotes = () => request('/api/notes');
+export const putNote = (payload) => request('/api/notes', { method: 'PUT', body: payload });
+export const deleteNote = () => request('/api/notes', { method: 'DELETE' });
 export const deleteStatus = (id) => request(`/api/statuses/${enc(id)}`, { method: 'DELETE' });
 
 /* ---- calls ---- */
